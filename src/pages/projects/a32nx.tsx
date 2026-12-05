@@ -1,13 +1,13 @@
-import Image from 'next/legacy/image';
 import Head from 'next/head';
 import { NextPage } from 'next';
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import Container from '../../components/Utils/Container';
 import Button from '../../components/Button/Button';
 
 const BackgroundImage = () => (
-    <div className="h-full w-screen opacity-5">
-        <Image src="/pages/index/Airfoil.png" layout="fill" objectFit="cover" />
+    <div className="absolute inset-0 opacity-5">
+        <Image src="/pages/index/Airfoil.png" alt="" fill className="object-cover" sizes="100vw" />
     </div>
 );
 
@@ -45,7 +45,7 @@ const A32NX: NextPage = () => (
 
                 <div className="my-8 grid gap-4">
                     <div className="grid gap-8">
-                        <Image src="/pages/projects/a32nx/Avionics.png" width={300} height={200} objectFit="contain" />
+                        <Image src="/pages/projects/a32nx/Avionics.png" alt="" width={300} height={200} className="h-[200px] w-full object-contain" />
                         <div>
                             <h4>Hyper Percise</h4>
                             <h3>Avionics and Displays</h3>
@@ -63,7 +63,7 @@ const A32NX: NextPage = () => (
         <Section theme="dark">
             <Container>
                 <div className="grid gap-8">
-                    <Image src="/pages/projects/a32nx/SoundBars.png" width={300} height={200} objectFit="contain" />
+                    <Image src="/pages/projects/a32nx/SoundBars.png" alt="" width={300} height={200} className="h-[200px] w-full object-contain" />
                     <div>
                         <h4>Best in Class</h4>
                         <h3>Sound Set</h3>
@@ -82,7 +82,7 @@ const A32NX: NextPage = () => (
         <Section theme="light">
             <Container>
                 <div className="grid gap-8">
-                    <Image src="/pages/projects/a32nx/FMSLine.png" width={300} height={200} objectFit="contain" />
+                    <Image src="/pages/projects/a32nx/FMSLine.png" alt="" width={300} height={200} className="h-[200px] w-full object-contain" />
                     <div>
                         <h4>Advanced</h4>
                         <h3>Flight Management System</h3>

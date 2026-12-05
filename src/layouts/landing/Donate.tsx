@@ -1,12 +1,12 @@
-import Image from 'next/legacy/image';
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import Container from '../../components/Utils/Container';
 import Button from '../../components/Button/Button';
 import { links } from '../../constants/links';
 
 const BackgroundImage = () => (
-    <div className="h-full w-screen opacity-3">
-        <Image src="/pages/index/Airfoil.png" layout="fill" objectFit="cover" />
+    <div className="absolute inset-0 opacity-3">
+        <Image src="/pages/index/Airfoil.png" alt="" fill className="object-cover" sizes="100vw" />
     </div>
 );
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Image from 'next/legacy/image';
+import Image from '../Utils/Image';
 
 type FaqsProps = {
     question: string,
@@ -24,7 +24,7 @@ const Faqs = ({ question }: FaqsProps) => {
             <h4 className="p-6 ">{question}</h4>
             {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
             <button type="button" className="px-5" onClick={onToggle}>
-                <Image className="cursor-pointer" src="/svg/button-plus.svg" height={30} width={30} />
+                <Image className="inline-block cursor-pointer align-baseline" src="/svg/button-plus.svg" alt="" height={30} width={30} />
             </button>
         </div>
     );

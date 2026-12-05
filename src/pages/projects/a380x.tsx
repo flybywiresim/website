@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Head from 'next/head';
 import { NextPage, GetStaticProps } from 'next';
 import fs from 'fs';
 import path from 'path';
+import Image from '../../components/Utils/Image';
 import { generateLQIPMap } from '../../lib/lqip';
 import { links } from '../../constants/links';
 import Button from '../../components/Button/Button';
@@ -28,7 +28,6 @@ const BackgroundImage = ({ blurDataURL }: { blurDataURL?: string }) => (
             fill
             className="object-cover"
             sizes="100vw"
-            quality={50}
             placeholder="blur"
             blurDataURL={blurDataURL}
         />

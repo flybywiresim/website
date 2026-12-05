@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Image from '../Utils/Image';
 import Tag from '../Utils/Tag';
 import { PostListing } from '../../lib/notams/posts';
 
@@ -25,7 +25,13 @@ const Card = ({ href, index, metaImage, metaAlt, date, category, authors, title 
             `}
             >
                 <span className="relative">
-                    <Image src={metaImage} alt={metaAlt} fill className="object-cover" />
+                    <Image
+                        src={metaImage}
+                        alt={metaAlt}
+                        fill
+                        className="object-cover"
+                        sizes={index === 0 ? '(min-width: 1280px) 50vw, 100vw' : '(min-width: 1280px) 33vw, 100vw'}
+                    />
                 </span>
                 <div className="px-8 py-6">
                     <div className="flex justify-between">

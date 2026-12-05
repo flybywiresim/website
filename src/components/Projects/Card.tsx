@@ -1,7 +1,7 @@
-import Image from 'next/legacy/image';
 import Link from 'next/link';
 import { DownloadOutlined } from '@ant-design/icons';
 import { twJoin } from 'tailwind-merge';
+import Image from '../Utils/Image';
 import Container from '../Utils/Container';
 import Tag from '../Utils/Tag';
 import Button from '../Button/Button';
@@ -31,7 +31,16 @@ const Card = ({
 }: CardProps) => (
     <div className="flex border-2 border-transparent hover:border-primary rounded-md overflow-hidden">
         <div className="flex flex-col bg-secondary-accent-dark">
-            {metaImage && <Image src={metaImage} alt={metaAlt} width={800} height={350} objectFit="cover" /> }
+            {metaImage && (
+                <Image
+                    src={metaImage}
+                    alt={metaAlt ?? ''}
+                    width={800}
+                    height={350}
+                    className="aspect-[800/350] w-full object-cover"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                />
+            )}
             <div className="grid grow">
                 <Container className="grid gap-2 px-12 py-8">
                     <span className="flex justify-between items-center">

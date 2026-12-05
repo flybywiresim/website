@@ -10,6 +10,7 @@
     "gray-matter": "^4.0.3",
     "leaflet": "^1.9.3",
     "next": "^16.5.0",
+    "next-image-export-optimizer": "^1.21.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-leaflet": "^4.2.1",
@@ -26,7 +27,8 @@
   "scripts": {
     "start": "npx serve@14.2.8 out",
     "dev": "next dev",
-    "build": "next build",
+    "prebuild": "node -e \"require('fs').rmSync('public/img/notams-embed-previews', { recursive: true, force: true })\"",
+    "build": "next-image-export-optimizer && next build",
     "lint": "eslint **/*.{js,jsx,ts,tsx}",
     "lint:fix": "npm run lint -- --fix"
   },

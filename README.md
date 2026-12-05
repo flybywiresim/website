@@ -31,6 +31,12 @@ npm run build
 
 To preview the production build locally, run `npm run start` after building.
 
+## Images
+
+Render images with `src/components/Utils/Image` instead of `next/image`, and pass a path in `public/` (such as `/img/…`) rather than an imported file. `npm run build` resizes every image in `public/` into WebP copies at the widths in `src/lib/images/sizes.js` ([next-image-export-optimizer](https://github.com/Niels-IO/next-image-export-optimizer)), and the component serves the right size for each screen. `npm run dev` serves the original files.
+
+The resized copies are kept in `public/**/nextImageExportOptimizer/` (ignored by git), so later builds only resize new or changed images.
+
 ## Relevant Documentation
 
 - [Next.js](https://nextjs.org) used to build our page.

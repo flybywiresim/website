@@ -30,6 +30,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache optimised images
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/**/nextImageExportOptimizer
+            public/next-image-export-optimizer-hashes.json
+          key: optimised-images-${{ hashFiles('public/**', '!public/**/nextImageExportOptimizer/**', '!public/next-image-export-optimizer-hashes.json', 'next.config.js', 'src/lib/images/sizes.js') }}
+          restore-keys: optimised-images-
+
       - name: Build static site
         run: npm run build
 
