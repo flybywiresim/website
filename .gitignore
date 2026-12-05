@@ -29,3 +29,6 @@ debug.log
 /public/img/notams-embed-previews
 .next
 out
+*.tsbuildinfo
+next-env.d.ts
+/AGENTS.md

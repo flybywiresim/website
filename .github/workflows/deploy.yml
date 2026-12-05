@@ -33,9 +33,7 @@ jobs:
       - name: Build static site
         env:
           NEXT_PUBLIC_CARTO_API_KEY: ${{ github.ref_name == 'master' && secrets.CARTO_API_KEY || secrets.CARTO_API_KEY_STAGING }}
-        run: |
-          npm run build
-          npm run export
+        run: npm run build
 
       - name: Deploy to Cloudflare Pages
         uses: AdrianGonz97/refined-cf-pages-action@v1

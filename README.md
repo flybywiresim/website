@@ -23,19 +23,13 @@ The map tiles need a [CARTO basemaps API key](https://carto.com/basemaps/apikey/
 NEXT_PUBLIC_CARTO_API_KEY=<your key>
 ```
 
-Start a production server
+To build the website for production, run the following command. It writes the static site to `out/`.
 
 ```sh
 npm run build
-npm run start
 ```
 
-To build the website for production, run the following commands.
-
-```sh
-npm run build
-npm run export
-```
+To preview the production build locally, run `npm run start` after building.
 
 ## Relevant Documentation
 

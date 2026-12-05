@@ -1,9 +1,8 @@
 'use strict';
 
 module.exports = {
+    output: 'export',
     trailingSlash: true,
-    images: {
-        formats: ['image/avif', 'image/webp'],
-        unoptimized: true,
-    },
+    images: { unoptimized: true },
+    experimental: { staticGenerationMaxConcurrency: 1 },
 };

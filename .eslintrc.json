@@ -1,5 +1,6 @@
 {
     "root": true,
+    "ignorePatterns": ["out/", "next-env.d.ts"],
     "env": {
         "browser": true
     },

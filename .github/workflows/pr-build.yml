@@ -31,9 +31,7 @@ jobs:
         run: npm ci
 
       - name: Build static site
-        run: |
-          npm run build
-          npm run export
+        run: npm run build
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
