@@ -10,6 +10,7 @@ import { remark } from 'remark';
 import { rehype } from 'rehype';
 import { slug } from 'github-slugger';
 import { TagType } from '../../components/Utils/Tag';
+import rehypeOptimisedImages from './rehypeOptimisedImages';
 
 export interface PostListing {
     index: number;
@@ -53,6 +54,7 @@ export const getPostContent = async (id: string): Promise<PostContent> => {
 
     const processedHtml = await rehype()
         .use(rehypeSlug)
+        .use(rehypeOptimisedImages)
         .process(processedContent.toString());
 
     const contentHtml = processedHtml.toString();

@@ -1,3 +1,4 @@
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import Container from '../../components/Utils/Container';
 import Button from '../../components/Button/Button';
@@ -16,9 +17,12 @@ const Installer = () => (
             </div>
 
             <div className="-mb-21 -mr-10 lg:col-span-2 lg:m-0 lg:grid lg:p-12">
-                <img
+                <Image
                     alt="FlyByWire Installer screenshot"
                     src="/pages/index/installerPreview.png"
+                    width={1916}
+                    height={1196}
+                    sizes="(min-width: 1536px) 886px, (min-width: 1280px) 715px, (min-width: 1024px) 544px, 100vw"
                     className={`m-0 shadow-2xl
                         [transform:perspective(600px)_rotateY(20deg)_rotateX(20deg)_rotateZ(0deg)_scale(0.93)]
                         sm:[transform:perspective(800px)_rotateY(20deg)_rotateX(20deg)_rotateZ(0deg)_scale(0.93)]

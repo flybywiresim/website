@@ -35,6 +35,8 @@ To preview the production build locally, run `npm run start` after building.
 
 Render images with `src/components/Utils/Image` instead of `next/image`, and pass a path in `public/` (such as `/img/…`) rather than an imported file. `npm run build` resizes every image in `public/` into WebP copies at the widths in `src/lib/images/sizes.js` ([next-image-export-optimizer](https://github.com/Niels-IO/next-image-export-optimizer)), and the component serves the right size for each screen. `npm run dev` serves the original files.
 
+Where the component can't be used, such as a plain `<img>`, get the `srcset` from `optimisedSrcSet` in `src/lib/images/optimised.ts`. Local images in NOTAM Markdown get theirs at build time.
+
 The resized copies are kept in `public/**/nextImageExportOptimizer/` (ignored by git), so later builds only resize new or changed images.
 
 ## Relevant Documentation
