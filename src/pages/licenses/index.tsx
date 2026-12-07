@@ -1,6 +1,6 @@
 import Head from 'next/head';
-import Image from 'next/image';
 import { NextPage } from 'next';
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import Container from '../../components/Utils/Container';
 import { links } from '../../constants/links';
@@ -72,6 +72,9 @@ const Licenses: NextPage = () => (
                     alt=""
                     fill
                     className="bg-secondary object-cover opacity-20 blur-sm"
+                    sizes="100vw"
+                    loading="eager"
+                    fetchPriority="high"
                 />
                 <Container className="py-8">
                     {/* max-w-[65ch] at text-xl matches the width of the prose-xl article below */}

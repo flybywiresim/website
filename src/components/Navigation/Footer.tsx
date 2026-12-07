@@ -1,5 +1,5 @@
-import Image from 'next/legacy/image';
 import { ReactNode } from 'react';
+import Image from '../Utils/Image';
 import Container from '../Utils/Container';
 import Section from '../Utils/Section';
 import { links } from '../../constants/links';
@@ -29,7 +29,7 @@ const Footer = () => (
                     <div className="flex flex-col justify-between lg:flex-row">
                         <div className="my-4">
                             <div className="lg:mb-4">
-                                <Image src="/svg/tail/tail.svg" alt="FlyByWire Simulations Logo" width={50} height={50} />
+                                <Image src="/svg/tail/tail.svg" alt="FlyByWire Simulations Logo" width={50} height={50} className="inline-block aspect-square align-baseline" />
                             </div>
                             <h4>Contact Us</h4>
                             <a href="mailto:contact@flybywiresim.com">

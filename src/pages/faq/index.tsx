@@ -1,5 +1,5 @@
 import { NextPage } from 'next';
-import Image from 'next/legacy/image';
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import Container from '../../components/Utils/Container';
 import Faqs from '../../components/Faqs/Faqs';
@@ -7,7 +7,7 @@ import { frequentlyAsked } from '../../constants/frequentlyAsked';
 
 const BackgroundImage = () => (
     <div className="absolute left-0 top-0 -z-10 h-144 w-screen opacity-90">
-        <Image src="/pages/faq/faq.png" layout="fill" objectFit="cover" />
+        <Image src="/pages/faq/faq.png" alt="" fill className="object-cover" sizes="100vw" loading="eager" fetchPriority="high" />
     </div>
 );
 

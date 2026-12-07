@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, type Ref } from 'react';
 import { createPortal } from 'react-dom';
 import { NavigationButton, BlurPlaceholder, FALLBACK_BLUR } from '../Projects/Carousel/CarouselPrimitives';
+import { optimisedSrcSet } from '../../lib/images/optimised';
 
 export type ViewerImage = {
     src: string;
@@ -101,17 +102,20 @@ const sourcePose = (el: HTMLElement | null | undefined, rest: DOMRect): Pose | n
 const ViewerLayer = ({
     index,
     image,
+    fullResolution,
     layerRef,
     getPlaceholder,
     onNaturalSize,
 }: {
     index: number;
     image: ViewerImage;
+    fullResolution: boolean;
     layerRef: Ref<HTMLDivElement>;
     getPlaceholder: (index: number) => HTMLImageElement | null;
     onNaturalSize: (index: number, width: number, height: number) => void;
 }) => {
     const imgRef = useRef<HTMLImageElement>(null);
+    const srcSet = fullResolution ? undefined : optimisedSrcSet(image.src, image.width);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [status, setStatus] = useState<'loading' | 'fading' | 'ready'>('loading');
     const [hasSnapshot, setHasSnapshot] = useState(false);
@@ -136,6 +140,8 @@ const ViewerLayer = ({
             {status !== 'ready' && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}
             <img
                 ref={imgRef}
+                sizes={srcSet ? '90vw' : undefined}
+                srcSet={srcSet}
                 src={image.src}
                 alt={image.alt}
                 decoding="async"
@@ -175,6 +181,26 @@ const ViewerModal = ({ images, startIndex = 0, getSourceElement, onClose }: View
     const frameRef = useRef<HTMLDivElement>(null);
     const incomingRef = useRef<HTMLDivElement>(null);
     const outgoingRef = useRef<HTMLDivElement>(null);
+
+    const imagesRef = useRef(images);
+    imagesRef.current = images;
+    const [fullResolution, setFullResolution] = useState<number[]>([]);
+    const fullResolutionRequested = useRef(new Set<number>());
+
+    const requestFullResolution = useCallback((i: number) => {
+        if (fullResolutionRequested.current.has(i)) return;
+        fullResolutionRequested.current.add(i);
+        const original = new window.Image();
+        original.src = imagesRef.current[i].src;
+        const swapIn = () => setFullResolution((current) => [...current, i]);
+        original.decode().then(swapIn, () => {
+            if (original.naturalWidth > 0) {
+                swapIn();
+            } else {
+                fullResolutionRequested.current.delete(i);
+            }
+        });
+    }, []);
 
     const zoomWrapperRef = useRef<HTMLDivElement>(null);
     const zoomRef = useRef(1);
@@ -320,11 +346,12 @@ const ViewerModal = ({ images, startIndex = 0, getSourceElement, onClose }: View
 
             zoomRef.current = newZoom;
             applyZoomPan();
+            if (newZoom > 1) requestFullResolution(indexRef.current);
         };
 
         frame.addEventListener('wheel', handleWheel, { passive: false });
         return () => frame.removeEventListener('wheel', handleWheel);
-    }, [applyZoomPan]);
+    }, [applyZoomPan, requestFullResolution]);
 
     const handleFrameMouseDown = useCallback((e: React.MouseEvent) => {
         if (zoomRef.current <= 1) return;
@@ -461,6 +488,7 @@ const ViewerModal = ({ images, startIndex = 0, getSourceElement, onClose }: View
                                 key={i}
                                 index={i}
                                 image={images[i]}
+                                fullResolution={fullResolution.includes(i)}
                                 layerRef={i === index ? incomingRef : outgoingRef}
                                 getPlaceholder={getPlaceholder}
                                 onNaturalSize={handleNaturalSize}

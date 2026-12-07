@@ -1,6 +1,6 @@
-import Image from 'next/legacy/image';
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import { fetchInsightData } from '../../hooks/fetchInsightData';
 import Discord from '../../components/Discord/Discord';
@@ -33,7 +33,7 @@ const Insights = () => {
                 <div className="grid gap-y-4 px-4 text-center lg:text-left lg:px-16 2xl:px-28">
                     <div className="flex flex-col max-lg:items-center">
                         <div className="flex flex-col flex-wrap items-center gap-4 lg:flex-row">
-                            <Image src="/svg/tail/tail.svg" width={40} height={40} />
+                            <Image src="/svg/tail/tail.svg" alt="" width={40} height={40} className="aspect-square" />
 
                             <h2>Community Insights</h2>
                         </div>

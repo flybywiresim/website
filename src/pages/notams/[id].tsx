@@ -1,10 +1,10 @@
 import { GetStaticPaths, GetStaticProps } from 'next';
-import Image from 'next/image';
 import Head from 'next/head';
 import { twMerge } from 'tailwind-merge';
 import nodeHtmlToImage from 'node-html-to-image';
 import fs from 'fs';
 import { v4 } from 'uuid';
+import Image from '../../components/Utils/Image';
 import Section from '../../components/Utils/Section';
 import { getAllPostIds, getPostContent, PostContent } from '../../lib/notams/posts';
 import Container from '../../components/Utils/Container';
@@ -55,9 +55,11 @@ const Post = ({
                 <Image
                     src={metaImage}
                     alt={metaAlt}
-                    layout="fill"
-                    objectFit="cover"
-                    className="bg-secondary opacity-20 blur-sm"
+                    fill
+                    className="bg-secondary object-cover opacity-20 blur-sm"
+                    sizes="100vw"
+                    loading="eager"
+                    fetchPriority="high"
                 />
                 <Container className="grid py-8">
                     <div className="relative top-1/4 my-4">
@@ -129,9 +131,7 @@ export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
     if (params?.id) {
         const content = await getPostContent(params?.id as string);
 
-        if (!fs.existsSync(NOTAMS_EMBED_PREVIEWS_DIR)) {
-            fs.mkdirSync(NOTAMS_EMBED_PREVIEWS_DIR);
-        }
+        fs.mkdirSync(NOTAMS_EMBED_PREVIEWS_DIR, { recursive: true });
 
         const metaImageData = fs.readFileSync(`public${content.metaImage}`);
         const base64Image = Buffer.from(metaImageData).toString('base64');

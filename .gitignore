@@ -29,3 +29,8 @@ debug.log
 /public/img/notams-embed-previews
 .next
 out
+/public/**/nextImageExportOptimizer/
+/public/next-image-export-optimizer-hashes.json
+*.tsbuildinfo
+next-env.d.ts
+/AGENTS.md

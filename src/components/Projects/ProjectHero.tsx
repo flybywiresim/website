@@ -1,8 +1,10 @@
 import { ReactNode, useEffect, useRef } from 'react';
+import Image from '../Utils/Image';
 import Section from '../Utils/Section';
 import Container from '../Utils/Container';
 import Button from '../Button/Button';
 import useReducedMotion from '../../hooks/useReducedMotion';
+import { optimisedImageSrc } from '../../lib/images/optimised';
 
 interface ButtonConfig {
     label: string;
@@ -45,10 +47,14 @@ const VideoBackground = (props: { HeroVideo?: string; HeroVideoFallback?: string
 
     if (reducedMotion || (!props.HeroVideo && !props.HeroVideoFallback)) {
         return props.HeroVideoPoster ? (
-            <img
+            <Image
                 src={props.HeroVideoPoster}
                 alt=""
-                className="absolute -z-10 inset-0 h-full w-full object-cover"
+                fill
+                className="-z-10 object-cover"
+                sizes="100vw"
+                loading="eager"
+                fetchPriority="high"
                 aria-hidden="true"
             />
         ) : null;
@@ -63,7 +69,7 @@ const VideoBackground = (props: { HeroVideo?: string; HeroVideoFallback?: string
                 loop
                 muted
                 playsInline
-                poster={props.HeroVideoPoster}
+                poster={props.HeroVideoPoster && optimisedImageSrc(props.HeroVideoPoster, 1920)}
                 preload="metadata"
                 aria-hidden="true"
             >
@@ -96,11 +102,17 @@ const Hero = (props: ProjectHeroProps) => {
     return (
         <Section className="relative flex flex-col justify-center bg-black/50 bg-gradient-to-bl from-primary/30 to-secondary">
             {props.backgroundSrc && (
-                <img
-                    src={props.backgroundSrc}
-                    alt="Background"
-                    className="absolute -z-10 h-screen w-screen object-cover"
-                />
+                <div className="absolute -z-10 h-screen w-screen">
+                    <Image
+                        src={props.backgroundSrc}
+                        alt="Background"
+                        fill
+                        className="object-cover"
+                        sizes="100vw"
+                        loading="eager"
+                        fetchPriority="high"
+                    />
+                </div>
             )}
             {(props.HeroVideo || props.HeroVideoFallback || props.HeroVideoPoster) && (
                 <VideoBackground HeroVideo={props.HeroVideo} HeroVideoFallback={props.HeroVideoFallback} HeroVideoPoster={props.HeroVideoPoster} />

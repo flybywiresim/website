@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import Image from 'next/legacy/image';
 import { CloseOutlined, MenuOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { twMerge } from 'tailwind-merge';
+import Image from '../Utils/Image';
 import Container from '../Utils/Container';
 import { links } from '../../constants/links';
 

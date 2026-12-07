@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import Image from 'next/image';
 import { twMerge } from 'tailwind-merge';
+import Image from '../../Utils/Image';
 import useReducedMotion from '../../../hooks/useReducedMotion';
 
 export type CarouselTheme = 'light' | 'dark';
