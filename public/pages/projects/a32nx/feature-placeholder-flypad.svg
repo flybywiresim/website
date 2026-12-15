@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#1d3148"/><stop offset="1" stop-color="#080d16"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/><g transform="rotate(-5 800 435)"><rect x="280" y="145" width="1040" height="550" rx="42" fill="#05080d" stroke="#53677b" stroke-width="16"/><rect x="320" y="185" width="960" height="470" rx="20" fill="#101a28"/>
+  <path fill="#182b40" d="M320 185h960v62H320z"/><circle cx="355" cy="216" r="12" fill="#02dbfe"/><path stroke="#53677b" stroke-width="3" d="M420 216h230m25 0h130m-483 96h710m-710 76h710m-710 76h710m-710 76h710"/>
+  <rect x="372" y="278" width="210" height="104" rx="12" fill="#233c55"/><rect x="602" y="278" width="210" height="104" rx="12" fill="#233c55"/><rect x="832" y="278" width="210" height="104" rx="12" fill="#233c55"/><rect x="1062" y="278" width="165" height="104" rx="12" fill="#233c55"/>
+  <path stroke="#02dbfe" stroke-width="8" d="M400 345h142m89-38h153m77 55h150m83-27h102"/><path stroke="#44c38b" stroke-width="7" d="M404 440h252m-252 54h180m220-54h290m-290 54h214m-214 54h340"/></g>
+  <text x="800" y="790" fill="#02dbfe" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="5">IMAGE PLACEHOLDER</text>
+  <text x="800" y="841" fill="#d7e0eb" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Replace with a flyPadOS 3 EFB screenshot</text>
+</svg>

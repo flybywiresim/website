@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#182b41"/><stop offset="1" stop-color="#080d16"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/><rect x="174" y="105" width="1252" height="620" rx="30" fill="#0a1018" stroke="#40566d" stroke-width="14"/>
+  <rect x="214" y="145" width="1172" height="540" rx="12" fill="#07111b"/>
+  <path stroke="#29475b" stroke-width="2" d="M214 225h1172M214 295h1172M214 365h1172M214 435h1172M214 505h1172M214 575h1172M800 145v540"/>
+  <path stroke="#02dbfe" stroke-width="7" d="m321 607 172-95 130 32 182-173 115 38 197-165"/><circle cx="321" cy="607" r="12" fill="#02dbfe"/><circle cx="1003" cy="409" r="12" fill="#02dbfe"/><circle cx="1117" cy="371" r="12" fill="#02dbfe"/>
+  <path stroke="#44c38b" stroke-width="4" d="M253 183h180m-180 30h280m-280 68h150m-150 32h240m-240 100h115m-115 31h230m-230 100h175m520-324h205m-205 32h283m-283 68h220m-220 32h283m-283 100h205m-205 32h262" opacity=".8"/>
+  <text x="800" y="790" fill="#02dbfe" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="5">IMAGE PLACEHOLDER</text>
+  <text x="800" y="841" fill="#d7e0eb" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Replace with an MCDU and navigation display screenshot</text>
+</svg>

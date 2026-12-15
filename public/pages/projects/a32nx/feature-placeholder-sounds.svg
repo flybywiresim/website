@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#1b2d43"/><stop offset="1" stop-color="#080d16"/></linearGradient></defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/><g stroke="#02dbfe" stroke-width="9" stroke-linecap="round" opacity=".9">
+    <path d="M235 450h70m42-105v210m74-290v370m76-238v106m76-177v248m76-327v406m76-250v94m76-179v264m76-310v356m76-223v90m76-155v220m76-283v346m76-205v65m76-120v174m76-230v286m76-174v62m76-113v164m76-126v88m42-63v38h70"/>
+  </g><path stroke="#42617d" stroke-width="3" d="M180 450h1240"/>
+  <text x="800" y="790" fill="#02dbfe" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="5">IMAGE PLACEHOLDER</text>
+  <text x="800" y="841" fill="#d7e0eb" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Replace with an A32NX engine or soundscape screenshot</text>
+</svg>
