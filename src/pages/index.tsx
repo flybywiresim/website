@@ -1,6 +1,7 @@
 import { NextPage } from 'next';
 import Head from 'next/head';
 import Hero from '../layouts/landing/Hero';
+import AircraftShowcase from '../layouts/landing/AircraftShowcase';
 import Installer from '../layouts/landing/Installer';
 import Insights from '../layouts/landing/Insights';
 import Donate from '../layouts/landing/Donate';
@@ -36,6 +37,7 @@ const index: NextPage = () => (
         </Head>
 
         <Hero />
+        <AircraftShowcase />
         <Installer />
         <Insights />
         <Donate />
