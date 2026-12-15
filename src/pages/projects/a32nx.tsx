@@ -42,43 +42,31 @@ const A32NX: NextPage = () => (
             <Container>
                 <FeatureCarousel title="Discover the A32NX" theme="light">
                     <ImageTile
-                        title="Detailed Avionics and Displays"
-                        imageSrc="/pages/projects/a32nx/feature-placeholder-avionics.svg"
-                        imageAlt="Temporary placeholder for an A32NX cockpit and display screenshot"
-                        description="The A32NX brings the Airbus flight deck to life, from the primary flight and navigation displays to the ECAM system pages."
+                        title="An A320neo to explore"
+                        imageSrc="/img/flight-model-feature.png"
+                        imageAlt="The FlyByWire A32NX climbing above the clouds."
+                        description="Fly a community-built Airbus A320neo with custom avionics, a detailed flight deck, aircraft systems, and flight controls."
                     />
                     <ImageTile
-                        title="Custom Flight Management"
-                        imageSrc="/pages/projects/a32nx/feature-placeholder-fms.svg"
-                        imageAlt="Temporary placeholder for an A32NX MCDU and navigation display screenshot"
-                        description="A custom flight management system supports route planning and cockpit workflows, with features such as secondary flight plans and SimBrief integration."
+                        title="Flight tools on flyPadOS 3"
+                        imageSrc="/img/notam-images/flypados3/flypad-hero.png"
+                        imageAlt="The A32NX flyPad electronic flight bag in the cockpit at sunset."
+                        description="Plan and manage your flight from the integrated EFB, with dispatch, performance, checklists, charts, and aircraft settings."
                     />
                     <ImageTile
-                        title="flyPadOS 3 Electronic Flight Bag"
-                        imageSrc="/pages/projects/a32nx/feature-placeholder-flypad.svg"
-                        imageAlt="Temporary placeholder for an A32NX flyPad electronic flight bag screenshot"
-                        description="The onboard flyPad brings useful flight tools into the cockpit, including dispatch, performance calculations, checklists, and chart access."
-                    />
-                    <ImageTile
-                        title="Flight Controls and Aircraft Systems"
-                        imageSrc="/pages/projects/a32nx/feature-placeholder-systems.svg"
-                        imageAlt="Temporary placeholder for an A32NX aircraft systems screenshot"
-                        description="Custom flight control and autopilot behavior sit alongside detailed aircraft systems, with ongoing improvements shaped by development and pilot feedback."
-                    />
-                    <ImageTile
-                        title="A Soundscape Shaped by Pilots"
-                        imageSrc="/pages/projects/a32nx/feature-placeholder-sounds.svg"
-                        imageAlt="Temporary placeholder for an A32NX engine and soundscape screenshot"
-                        description="The A32NX sound set is informed by A320 and A320neo pilot feedback, including the distinctive sounds of the power transfer unit."
+                        title="An A320neo soundscape"
+                        imageSrc="/img/a32nxwing.png"
+                        imageAlt="A view of the A32NX engine and wing from the cabin."
+                        description="A custom sound set, shaped by A320 and A320neo pilot feedback, adds another layer to the aircraft in flight."
                     />
                     <FinaleTile
                         title="And more for every flight"
                         features={[
+                            'Custom flight management',
+                            'Detailed cockpit displays',
+                            'Fly-by-wire controls',
                             'SimBrief integration',
                             'Navigraph charts',
-                            'GSX integration',
-                            'Hoppie ACARS',
-                            'Secondary flight plan',
                             'Free and open source',
                         ]}
                     />
