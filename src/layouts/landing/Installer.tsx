@@ -11,7 +11,7 @@ const Installer = () => (
                     <p>
                         Our custom-built, open-source installer is where we keep our projects for you to easily install.
                     </p>
-                    <Button theme="primary" link="/downloads">Get the Installer</Button>
+                    <Button theme="primary" link="/downloads">Download</Button>
                 </div>
             </div>
 
